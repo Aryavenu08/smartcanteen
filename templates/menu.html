@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartCanteen Menu</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header {
+      background: rgba(44, 62, 80, 0.9);
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin-top: 20px;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px;
+      gap: 10px;
+    }
+
+    .controls input, .controls select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+
+    .menu-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.9);
+      width: 250px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: scale(1.05);
+    }
+
+    .menu-card h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .menu-card p {
+      margin: 5px 0;
+      color: #333;
+    }
+
+    .menu-card button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .menu-card button:hover {
+      background-color: #2980b9;
+    }
+
+    footer {
+      background: rgba(44, 62, 80, 0.9);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SmartCanteen Menu</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Order</a>
+    <a href="menu.html">Menu</a>
+    <a href="#">Gallery</a>
+    <a href="#">Top Picks</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<h1>Today's Available Items</h1>
+
+<div class="controls">
+  <input type="text" id="searchInput" placeholder="Search for an item..." onkeyup="filterMenu()" />
+  <select id="categoryFilter" onchange="filterMenu()">
+    <option value="all">All</option>
+    <option value="veg">Veg</option>
+    <option value="nonveg">Non-Veg</option>
+  </select>
+</div>
+
+<div class="menu-container" id="menuItems">
+  <div class="menu-card" data-category="nonveg">
+    <h3>Biryani</h3>
+    <p>Price: ₹120</p>
+    <p>Quantity: 300g</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="menu-card" data-category="veg">
+    <h3>South Indian Meals</h3>
+    <p>Price: ₹100</p>
+    <p>Quantity: 400g</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="menu-card" data-category="veg">
+    <h3>Veg Sandwich</h3>
+    <p>Price: ₹60</p>
+    <p>Quantity: 150g</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="menu-card" data-category="veg">
+    <h3>Chapati with Curry</h3>
+    <p>Price: ₹70</p>
+    <p>Quantity: 250g</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="menu-card" data-category="veg">
+    <h3>Paneer Curry</h3>
+    <p>Price: ₹90</p>
+    <p>Quantity: 200g</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="menu-card" data-category="veg">
+    <h3>Fruit Salad</h3>
+    <p>Price: ₹50</p>
+    <p>Quantity: 180g</p>
+    <button>Add to Cart</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 SmartCanteen Connect. All rights reserved.</p>
+</footer>
+
+<script>
+  function filterMenu() {
+    const searchInput = document.getElementById("searchInput").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+    const cards = document.querySelectorAll(".menu-card");
+
+    cards.forEach(card => {
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      const itemCategory = card.getAttribute("data-category");
+
+      const matchCategory = category === "all" || itemCategory === category;
+      const matchSearch = title.includes(searchInput);
+
+      if (matchCategory && matchSearch) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
